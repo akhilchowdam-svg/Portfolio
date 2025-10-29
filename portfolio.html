@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Akhil C U — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#7dd3fc;--glass:rgba(255,255,255,0.03)
+    }
+    *{box-sizing:border-box;transition:all .3s ease}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:radial-gradient(circle at 20% 30%,#071025,#081827 80%);overflow-x:hidden}
+    .container{max-width:1100px;margin:36px auto;padding:28px;animation:fadeIn 1.5s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    header{display:flex;gap:20px;align-items:center;animation:slideDown 1.5s ease}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+    .avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#1f2937,#0b1220);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--accent);box-shadow:0 6px 20px rgba(2,6,23,0.6);transform:rotate(-5deg)}
+    .avatar:hover{transform:rotate(5deg) scale(1.1);box-shadow:0 8px 30px rgba(125,211,252,0.5)}
+
+    .hero{flex:1}
+    h1{margin:0;font-size:28px;animation:fadeInUp 1s ease}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    .sub{color:var(--muted);margin-top:6px}
+    .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+    a.btn{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);text-decoration:none;color:#e6eef8;font-weight:600;transform:scale(1)}
+    a.btn:hover{transform:scale(1.05);background:rgba(125,211,252,0.15);box-shadow:0 4px 12px rgba(125,211,252,0.3)}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px}
+    @media (max-width:900px){main{grid-template-columns:1fr} .avatar{display:none}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);animation:fadeIn 1.5s ease}
+    .card:hover{transform:translateY(-5px);box-shadow:0 6px 20px rgba(125,211,252,0.2)}
+    section h2{margin:0 0 10px 0;font-size:16px;position:relative}
+    section h2::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--accent);transition:width .4s ease}
+    section:hover h2::after{width:50%}
+
+    .muted{color:var(--muted);font-size:14px}
+    .grid{display:grid;gap:12px}
+
+    .project{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02);transform:scale(1);transition:transform .3s ease,box-shadow .3s ease}
+    .project:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 6px 25px rgba(125,211,252,0.25)}
+    .project h3{margin:0;font-size:15px}
+    .project p{margin:8px 0 0 0;color:var(--muted);font-size:14px}
+
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02);font-weight:600;font-size:13px;transition:transform .3s ease,background .3s ease}
+    .skill:hover{background:rgba(125,211,252,0.1);transform:scale(1.1)}
+
+    .badge{background:rgba(125,211,252,0.07);padding:6px 8px;border-radius:8px;font-weight:600;color:var(--accent);font-size:12px}
+    .pill{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+
+    footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px;animation:fadeIn 2s ease}
+
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#e6eef8;transition:border .3s ease}
+    input:focus,textarea:focus{border:1px solid var(--accent);outline:none;box-shadow:0 0 10px rgba(125,211,252,0.3)}
+    button.primary{padding:10px 14px;border-radius:8px;border:0;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#06202a;font-weight:700;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+    button.primary:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(125,211,252,0.3)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">AC</div>
+      <div class="hero">
+        <h1>Akhil C U <span class="badge">B.Tech — ECE (2021–2025)</span></h1>
+        <div class="sub">Electronics & Communication Engineering • Front-end & Java back-end enthusiast</div>
+        <div class="links">
+          <a class="btn" href="https://github.com/akhilchowdam-svg" target="_blank">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/chowdamusuvandla-akhil-26959436a" target="_blank">LinkedIn</a>
+          <a class="btn" href="mailto:akhilchowdam@gmail.com">Email</a>
+          <a class="btn" href="tel:+919502505023">+91 95025 05023</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div>
+        <section class="card">
+          <h2>About</h2>
+          <p class="muted">Quick learner, active listener and self-motivated developer. Strong fundamentals in Java (JDBC, JEE, Spring, Hibernate), front-end (HTML, CSS, JavaScript) and SQL. Interested in building accessible, responsive web interfaces and backend services.</p>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2>Projects</h2>
+          <div class="grid">
+            <div class="project">
+              <h3>YouTube Home Page Clone <span class="pill">HTML • CSS • JavaScript</span></h3>
+              <p>Responsive clone showcasing video grid, thumbnails, channel details and a live title search filter. Focus on accessibility and responsive layout.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2>Achievements & Certifications</h2>
+          <ul class="muted">
+            <li>Smart India Internal Campus Hackathon 2022 participant</li>
+            <li>NPTEL certifications — IoT & Deep Learning</li>
+            <li>Virtual Internship — AI & Machine Learning</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside>
+        <div class="card contact">
+          <strong>Education</strong>
+          <div class="muted">Kandula Srinivasa Reddy Memorial College of Engineering — B.Tech (2021–2025) • CGPA: 7.52</div>
+          <hr style="margin:12px 0;border:0;border-top:1px solid rgba(255,255,255,0.02)">
+          <h2>Technical Skills</h2>
+          <div class="skill-list" style="margin-top:8px">
+            <div class="skill">Core Java</div>
+            <div class="skill">Spring Boot</div>
+            <div class="skill">Hibernate</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">SQL</div>
+          </div>
+          <hr style="margin:12px 0;border:0;border-top:1px solid rgba(255,255,255,0.02)">
+          <h2>Additional</h2>
+          <div class="muted">Interpersonal: Quick Learner, Responsible, Hard Worker</div>
+          <div style="margin-top:8px" class="muted">Hobbies: Reading, Volleyball, Traveling, Learning new technologies</div>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="card">
+          <h2>Contact</h2>
+          <a href="mailto:akhilchowdam@gmail.com">akhilchowdam@gmail.com</a>
+          <a href="tel:+919502505023">+91 95025 05023</a>
+          <div style="margin-top:12px">
+            <form onsubmit="event.preventDefault();window.location='mailto:akhilchowdam@gmail.com?subject='+encodeURIComponent(document.getElementById('subject').value)+'&body='+encodeURIComponent(document.getElementById('message').value)">
+              <input id="subject" placeholder="Subject" />
+              <div style="height:8px"></div>
+              <textarea id="message" rows="4" placeholder="Message"></textarea>
+              <div style="height:8px"></div>
+              <button class="primary" type="submit">Send Email</button>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built from resume — Kandula Srinivasa Reddy Memorial College of Engineering • <span style="color:var(--accent)">Akhil C U</span>
+    </footer>
+  </div>
+</body>
+</html>
